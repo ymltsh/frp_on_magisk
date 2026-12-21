@@ -1,0 +1,10 @@
+/dist/
+/frpc
+/frpc.toml
+/config/
+*.tar.gz
+*.zip
+*.pem
+*.key
+__pycache__/
+*.pyc

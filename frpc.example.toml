@@ -1,0 +1,12 @@
+# 此文件仅供参考。将副本保存为 config/frpc.toml，并替换两处占位符。
+# 模块不提供默认代理。请仅为有权访问的服务添加代理规则。
+serverAddr = "replace-me.invalid"
+serverPort = 7000
+auth.method = "token"
+auth.token = "REPLACE_WITH_YOUR_TOKEN"
+
+transport.tls.enable = true
+transport.tls.useSystemCa = true
+
+# 登录失败时退出，避免错误配置反复请求。按实际网络环境调整。
+loginFailExit = true

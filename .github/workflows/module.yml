@@ -1,0 +1,35 @@
+name: Build Magisk module
+on:
+  push:
+    branches: [main, codex/refactor-andfrp]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  module:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test installer and service offline
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y busybox
+          python3 -m unittest discover -s tests -v
+          MODULE_SHELL="busybox ash" python3 -m unittest discover -s tests -v
+      - name: Check the example and package the pinned Android client
+        run: |
+          python3 build.py --check-example
+          cd dist
+          sha256sum -c *.sha256
+          unzip -l *.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: andfrp-arm64
+          path: dist/
+          if-no-files-found: error
