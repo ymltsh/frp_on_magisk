@@ -59,6 +59,6 @@ CI 还会使用同版本 Linux x86-64 客户端验证示例语法。构建和离
 
 ## 许可证
 
-原创模块脚本和文档采用 [双重许可](LICENSE)。所有人均可选择 [AGPL-3.0-only](LICENSES/AGPL-3.0-only.txt)。符合条件的使用者也可选择 [MITNC-1.0](LICENSES/MITNC-1.0.txt)。MITNC 的限制不适用于 AGPL 授权。
+项目源码采用 [双重许可](LICENSE):[AGPL-3.0-only](LICENSES/AGPL-3.0-only.txt) OR [MITNC-1.0](LICENSES/MITNC-1.0.txt)
 
 官方 frpc 保留 [Apache-2.0](https://github.com/fatedier/frp/blob/v0.72.1/LICENSE) 许可，安装包内附 `LICENSE.frp`。
