@@ -17,7 +17,8 @@ DIGESTS = {
     "linux_amd64": "2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394",
 }
 FILES = ("module.prop", "customize.sh", "service.sh", "action.sh",
-         "common.sh", "frpc.example.toml", "LICENSE")
+         "common.sh", "frpc.example.toml", "LICENSE",
+         "LICENSES/AGPL-3.0-only.txt", "LICENSES/MITNC-1.0.txt")
 
 
 def digest(data):

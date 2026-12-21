@@ -51,12 +51,13 @@ class ModuleTests(unittest.TestCase):
         self.mod.mkdir(parents=True)
         self.old.mkdir(parents=True)
         for p in build.FILES:
-            shutil.copy(build.ROOT / p, self.mod)
+            (self.mod / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(build.ROOT / p, self.mod / p)
         self.cfg = self.mod / "config/frpc.toml"
         (self.mod / "frpc").write_text(CLIENT)
         (self.mod / "SHA256SUMS").write_text("".join(
-            f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
-            for p in self.mod.iterdir()
+            f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(self.mod).as_posix()}\n"
+            for p in self.mod.rglob("*") if p.is_file()
         ))
         getprop = root / "getprop"
         getprop.write_text('#!/bin/sh\necho "${BOOT_STATE-1}"\n')
@@ -191,6 +192,8 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(set(z.namelist()), set(build.FILES) |
                                  {"frpc", "LICENSE.frp", "SHA256SUMS"})
                 self.assertEqual(z.read("LICENSE.frp"), b"upstream")
+                for name in ("LICENSE", "LICENSES/AGPL-3.0-only.txt", "LICENSES/MITNC-1.0.txt"):
+                    self.assertEqual(z.read(name), (build.ROOT / name).read_bytes())
                 self.assertEqual(z.read("frpc"), elf)
                 for name in ("system.prop", "frpc.toml", "uninstall.sh"):
                     self.assertNotIn(name, z.namelist())
