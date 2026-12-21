@@ -58,10 +58,9 @@ class ModuleTests(unittest.TestCase):
             f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n"
             for p in self.mod.iterdir()
         ))
-        for script, body in (("getprop", 'echo "${BOOT_STATE-1}"'), ("sleep", "exit 0")):
-            path = root / script
-            path.write_text("#!/bin/sh\n" + body + "\n")
-            path.chmod(0o755)
+        getprop = root / "getprop"
+        getprop.write_text('#!/bin/sh\necho "${BOOT_STATE-1}"\n')
+        getprop.chmod(0o755)
         self.env = dict(os.environ, MODPATH=str(self.mod), BOOTMODE="true", ARCH="arm64",
                         PATH=f"{root}:{os.environ['PATH']}")
 
@@ -138,7 +137,10 @@ class ModuleTests(unittest.TestCase):
             marker.touch()
             self.call("service.sh")
             marker.unlink()
-        self.call("service.sh", BOOT_STATE="", code=1)
+        # BusyBox ash can prefer its sleep applet over PATH. Override the
+        # function in this test shell only and keep the full retry count.
+        self.call("-c", "sleep() { :; }; . ./service.sh", "./service.sh",
+                  BOOT_STATE="", code=1)
         self.assertIn("超时", self.status())
         self.assertFalse((self.mod / "calls").exists())
 
